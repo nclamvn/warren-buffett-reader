@@ -1,0 +1,115 @@
+.bs-page {margin:0;background:#000}
+#buffett-studio {
+  --ground:#000; --ink:#f4f3f0; --tone:#b3b2b0; --quiet:#92918d;
+  --line:#2a2a29; --route:#666665; --active:#f0eee9;
+  --low:#111; --layer:#080808;
+  color-scheme:dark;background:var(--ground);color:var(--ink);font:14px/1.5 system-ui,sans-serif;
+  box-sizing:border-box;container-type:inline-size;min-height:100vh;
+}
+#buffett-studio[data-tone="light"] {
+  --ground:#fbfaf8; --ink:#161616; --tone:#4f4f4d; --quiet:#5d5d5a;
+  --line:#d6d5d0; --route:#898780; --active:#171717;
+  --low:#ecebe7; --layer:#f7f6f2;color-scheme:light;
+}
+#buffett-studio *,#buffett-studio *::before,#buffett-studio *::after {box-sizing:border-box}
+#buffett-studio [hidden] {display:none !important}
+#buffett-studio p,#buffett-studio h1,#buffett-studio h2,#buffett-studio dl,#buffett-studio dd {margin:0}
+#buffett-studio button,#buffett-studio a {color:inherit}
+#buffett-studio button {font:inherit;background:transparent;border:0;cursor:pointer}
+#buffett-studio button:focus-visible,#buffett-studio a:focus-visible,#buffett-studio input:focus-visible {outline:2px solid var(--active);outline-offset:4px}
+#buffett-studio a {text-underline-offset:.28em}
+#buffett-studio .bs-top,#buffett-studio .bs-opening,#buffett-studio .bs-workspace,#buffett-studio .bs-result,#buffett-studio .bs-noscript {margin-inline:max(clamp(18px,4.3cqw,68px),calc((100cqw - 1440px) / 2))}
+#buffett-studio .bs-skip {position:absolute;z-index:3;top:10px;left:12px;padding:8px 12px;background:var(--ground)}
+#buffett-studio .bs-skip:not(:focus) {clip-path:inset(50%)}
+#buffett-studio .bs-top {min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+#buffett-studio .bs-brand {font:600 clamp(18px,2.55cqw,27px)/1.15 Georgia,serif;white-space:nowrap;letter-spacing:-.025em;text-decoration:none}
+#buffett-studio .bs-top-actions {display:flex;align-items:center;gap:clamp(8px,3cqw,26px);font-size:12px;color:var(--tone)}
+#buffett-studio .bs-top-actions a {white-space:nowrap}
+#buffett-studio [data-theme] {padding:7px 0;white-space:nowrap}
+#buffett-studio .bs-opening {padding:34px 0 29px}
+#buffett-studio .bs-section-label {display:flex;align-items:center;gap:11px;color:var(--tone);font-size:12px}
+#buffett-studio .bs-section-label span {width:15px;height:1px;background:var(--route)}
+#buffett-studio h1 {max-width:790px;margin-top:12px;font:400 clamp(34px,6.25cqw,65px)/.99 Georgia,serif;letter-spacing:-.065em}
+#buffett-studio .bs-workspace {border-top:1px solid var(--line)}
+#buffett-studio .bs-toolbar {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px}
+#buffett-studio .bs-tabs,#buffett-studio .bs-perspective {display:flex;align-items:center;gap:clamp(10px,2.3cqw,22px)}
+#buffett-studio .bs-toolbar button {padding:9px 0;color:var(--tone);font-size:12px;border-bottom:1px solid transparent}
+#buffett-studio .bs-toolbar [aria-pressed="true"] {border-bottom-color:var(--ink);color:var(--ink)}
+#buffett-studio .bs-toolbar button:disabled {color:var(--quiet);cursor:default;opacity:.6}
+#buffett-studio .bs-perspective {gap:14px}
+#buffett-studio [data-render-status] {font-size:11px;color:var(--tone)}
+#buffett-studio .bs-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(215px,26%);border-top:1px solid var(--line)}
+#buffett-studio .bs-left {min-width:0}
+#buffett-studio .bs-diagram {display:flex;flex-direction:column;min-height:343px;background:var(--layer)}
+#buffett-studio .bs-columns {display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0 0;text-align:center;color:var(--tone);font-size:11px;letter-spacing:.04em}
+#buffett-studio .bs-field {position:relative;flex:1;min-height:clamp(394px,39cqw,555px);isolation:isolate}
+#buffett-studio .bs-viewport {position:absolute;inset:0;touch-action:pan-y;cursor:grab;display:none}
+#buffett-studio .bs-viewport:active {cursor:grabbing}
+#buffett-studio .bs-viewport canvas {display:block;width:100%;height:100%}
+#buffett-studio[data-renderer="webgl"] .bs-viewport {display:block}
+#buffett-studio[data-renderer="webgl"] .bs-scene {display:none}
+#buffett-studio[data-renderer="webgl"] .bs-node {background:transparent;text-shadow:0 2px 4px var(--ground),0 -2px 4px var(--ground);padding-inline:8px;align-items:center;text-align:center}
+#buffett-studio[data-renderer="webgl"] .bs-node::before {display:none}
+#buffett-studio[data-renderer="webgl"] .bs-node[aria-pressed="true"] {box-shadow:none}
+#buffett-studio[data-renderer="webgl"] .bs-node[aria-pressed="true"] span {text-decoration:underline;text-underline-offset:.3em}
+#buffett-studio .bs-scene {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--active);overflow:hidden}
+#buffett-studio .bs-edge {fill:none;stroke:var(--route);stroke-width:1;opacity:.63}
+#buffett-studio .bs-edge[data-kind-of="revision"] {stroke-dasharray:3 5}
+#buffett-studio .bs-edge.bs-lit {stroke:var(--active);opacity:.86;stroke-width:1.45}
+#buffett-studio .bs-node {position:absolute;z-index:1;display:flex;flex-direction:column;align-items:start;white-space:nowrap;translate:-50% -50%;text-align:left;line-height:1.2;padding:7px 8px 7px 17px;background:var(--layer);font-size:clamp(12px,1.35cqw,14px);min-height:44px}
+#buffett-studio .bs-node::before {content:"";position:absolute;top:13px;left:5px;width:5px;height:5px;background:var(--tone);border-radius:50%}
+#buffett-studio .bs-question::before {border-radius:0;rotate:45deg}
+#buffett-studio .bs-option::before {border-radius:0;background:transparent;border:1px solid var(--ink);width:6px;height:6px}
+#buffett-studio .bs-option[data-leading="true"]::before {background:var(--ink)}
+#buffett-studio .bs-node[aria-pressed="true"] {z-index:2;background:var(--low);box-shadow:0 1px 0 var(--active)}
+#buffett-studio .bs-node:hover {background:var(--low)}
+#buffett-studio .bs-node small {display:block;font-size:11px;color:var(--tone);margin-top:3px}
+#buffett-studio .bs-key {display:flex;gap:19px;justify-content:center;padding:5px 0 11px;color:var(--tone);font-size:11px}
+#buffett-studio .bs-key span {display:flex;gap:6px;align-items:center}
+#buffett-studio .bs-key i {width:14px;height:0;border-top:1px solid var(--tone)}
+#buffett-studio .bs-key span:nth-child(2) i {border-top-style:dashed}
+#buffett-studio .bs-inspector {padding:16px clamp(12px,2.35cqw,26px) 17px;border-left:1px solid var(--line)}
+#buffett-studio .bs-inspector-title {color:var(--tone);font-size:11px;margin-bottom:18px}
+#buffett-studio .bs-kind {color:var(--quiet);font-size:11px;margin-bottom:5px}
+#buffett-studio h2 {font:400 clamp(24px,2.8cqw,32px)/1.05 Georgia,serif;letter-spacing:-.045em;margin-bottom:11px}
+#buffett-studio .bs-description,#buffett-studio dd {font-size:12px;color:var(--tone);line-height:1.52}
+#buffett-studio dl {margin-top:15px}
+#buffett-studio dt {font-size:11px;font-weight:650;margin-bottom:3px}
+#buffett-studio .bs-link {display:inline-block;margin-top:13px;font-size:12px}
+#buffett-studio .bs-source-links {display:flex;flex-wrap:wrap;gap:0 12px}
+#buffett-studio .bs-related {display:flex;gap:3px 12px;flex-wrap:wrap;margin-top:13px;border-top:1px solid var(--line);padding-top:6px}
+#buffett-studio .bs-related button {font-size:11px;color:var(--tone);padding:5px 0;text-decoration:underline;text-underline-offset:.25em}
+#buffett-studio .bs-sources {padding:17px clamp(12px,3cqw,31px) 21px}
+#buffett-studio .bs-sources p {font-size:12px;color:var(--tone);margin-bottom:9px}
+#buffett-studio .bs-sources button {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 18px;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:12px 0}
+#buffett-studio .bs-sources button[aria-pressed="true"] {border-bottom-color:var(--active)}
+#buffett-studio .bs-sources small {flex:0 0 115px;color:var(--tone);font-size:11px}
+#buffett-studio .bs-result {border-top:1px solid var(--line)}
+#buffett-studio .bs-result-row {display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0 19px}
+#buffett-studio .bs-recommendation p,#buffett-studio .bs-scenario p {font-size:11px;color:var(--tone)}
+#buffett-studio .bs-recommendation strong {display:block;font:400 clamp(22px,3.3cqw,34px)/1.1 Georgia,serif;margin-top:5px;letter-spacing:-.035em}
+#buffett-studio .bs-action {background:var(--ink);color:var(--ground);padding:9px 13px;font-size:12px;white-space:nowrap;min-height:42px}
+#buffett-studio .bs-action span {margin-left:8px}
+#buffett-studio .bs-scenario {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 35px;border-top:1px solid var(--line);padding:17px 0 23px}
+#buffett-studio .bs-scenario label {display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}
+#buffett-studio .bs-scenario input {width:100%;margin:10px 0;accent-color:var(--ink)}
+#buffett-studio .bs-scenario output {font-variant-numeric:tabular-nums;font-size:18px}
+#buffett-studio .bs-npv strong {font:400 28px/1.25 Georgia,serif}
+#buffett-studio .bs-noscript {padding-block:12px 26px;color:var(--tone)}
+@container (max-width:700px) {
+  #buffett-studio .bs-body {grid-template-columns:minmax(0,1fr)}
+  #buffett-studio .bs-inspector {border-left:0;border-top:1px solid var(--line);padding-inline:0}
+  #buffett-studio .bs-inspector-title {margin-bottom:11px}
+}
+@container (max-width:470px) {
+  #buffett-studio .bs-opening {padding:27px 0 24px}
+  #buffett-studio .bs-title-break {display:none}
+  #buffett-studio .bs-top {min-height:62px}
+  #buffett-studio .bs-top-actions {gap:10px;font-size:11px}
+  #buffett-studio .bs-columns {display:none}
+  #buffett-studio .bs-field {min-height:410px}
+  #buffett-studio .bs-scenario {grid-template-columns:minmax(0,1fr)}
+  #buffett-studio .bs-node {padding-right:6px}
+  #buffett-studio [data-theme] {min-height:44px}
+}
+@media (pointer:coarse) {#buffett-studio .bs-toolbar button,#buffett-studio .bs-related button {min-height:44px}}

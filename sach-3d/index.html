@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi" data-vu-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Đọc toàn văn thư Warren Buffett và khám phá các ý kinh doanh qua minh họa tương tác.">
+  <link rel="canonical" href="https://nclamvn.github.io/warren-buffett-reader/sach-3d/">
+  <link rel="icon" type="image/webp" href="../assets/warren-buffett-portrait-small.webp">
+  <link rel="stylesheet" href="../assets/site.css?v=portrait-1">
+  <link rel="stylesheet" href="../assets/book3d.css?v=reading-motion-1">
+  <title>Đọc và khám phá · Thư của Warren Buffett</title>
+  <script type="module" src="../assets/book3d.js?v=reading-motion-1"></script>
+</head>
+<body class="study-book">
+  <a class="skip" href="#letter-pane">Đến bức thư</a>
+  <header class="study-top">
+    <a class="study-brand" href="../">Warren Buffett</a>
+    <label class="study-pick"><span class="vu-sr">Chọn bức thư</span><select id="letter-picker" aria-label="Chọn bức thư"></select></label>
+    <a class="study-library" href="../#index">Thư viện</a>
+  </header>
+  <div class="study-mobile-tabs" role="group" aria-label="Vùng hiển thị">
+    <button type="button" data-tab="text" aria-pressed="true">Đọc thư</button>
+    <button type="button" data-tab="visual" aria-pressed="false">Minh họa</button>
+  </div>
+  <main class="study-workspace" data-tab="text">
+    <div class="study-reading">
+      <nav id="reading-scene-nav" class="reading-scene-nav" aria-label="Di chuyển giữa các minh họa" hidden>
+        <button type="button" id="next-scene"><span>Đoạn minh họa tiếp theo</span><span aria-hidden="true">↓</span></button>
+      </nav>
+      <section id="letter-pane" class="study-text" aria-labelledby="letter-title" tabindex="0">
+        <div class="study-column">
+          <header class="letter-intro">
+            <p id="letter-date" class="study-kicker">Berkshire Hathaway</p>
+            <h1 id="letter-title">Thư Warren Buffett</h1>
+            <details id="letter-outline" class="study-outline" hidden>
+              <summary>Trong thư này</summary><nav aria-label="Các đề mục trong thư"></nav>
+            </details>
+          </header>
+          <p id="letter-status" class="study-kicker" role="status"></p>
+          <div id="letter-body" class="vu-read-card"></div>
+          <noscript><p>Mở <a href="../#index">Thư viện</a> để chọn thư.</p></noscript>
+        </div>
+      </section>
+    </div>
+    <aside id="visual-pane" class="study-visual" tabindex="0" aria-labelledby="scene-title">
+      <header class="scene-heading">
+        <p id="scene-kicker" class="study-kicker">Minh họa</p>
+        <h2 id="scene-title">Lợi nhuận của chủ sở hữu</h2>
+        <p id="scene-lead"></p>
+      </header>
+      <section id="scene-ready" hidden>
+        <label id="scene-navigation" hidden><span class="vu-sr">Chọn cảnh trong thư</span><select id="scene-picker"></select></label>
+        <div class="scene-links">
+          <button type="button" id="jump-evidence" disabled>Tới đoạn trong thư</button>
+          <a id="original" target="_blank" rel="noopener noreferrer">Nguồn Berkshire</a>
+          <a id="earlier" target="_blank" rel="noopener noreferrer" hidden>Thư 1993</a>
+        </div>
+        <div id="scene-stage" class="scene-stage" data-mode="flat">
+          <div id="scene-canvas" aria-hidden="true"></div>
+          <div id="scene-flat" aria-hidden="true"><span id="flat-label"></span><strong id="flat-value"></strong></div>
+        </div>
+        <div class="scene-tools" aria-label="Điều khiển cảnh">
+          <button type="button" id="replay" hidden>Phát tự diễn</button>
+          <button type="button" id="mode" disabled>3D</button>
+          <button type="button" id="motion" hidden aria-pressed="false">Giảm chuyển động</button>
+        </div>
+        <p id="scene-status" class="study-kicker" role="status"></p>
+        <p id="interaction-label" class="study-kicker"></p>
+        <div id="scene-states" class="scene-states" role="group" aria-labelledby="interaction-label"></div>
+        <div class="scene-result" aria-live="polite"><strong id="state-value"></strong><p id="state-detail"></p></div>
+        <p id="scene-context" class="scene-note"></p>
+      </section>
+      <div id="scene-missing" hidden><p class="scene-note">Cảnh 3D cho thư này đang chờ biên tập.</p><button type="button" id="show-illustrated">Xem thư có minh họa</button></div>
+    </aside>
+  </main>
+</body>
+</html>

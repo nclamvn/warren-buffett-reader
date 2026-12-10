@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; object-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Lần theo các luận cứ từ thư Buffett đến một tình huống phân bổ vốn giả định. Khám phá đồ thị 3D và thử các kịch bản rủi ro.">
+  <link rel="canonical" href="https://nclamvn.github.io/warren-buffett-reader/ban-quyet-dinh/">
+  <link rel="stylesheet" href="../assets/decision.css">
+  <title>Bàn quyết định · Warren Buffett</title>
+  <script type="module" src="../assets/decision.js"></script>
+</head>
+<body class="bs-page">
+<div id="buffett-studio" data-tone="dark">
+  <a class="bs-skip" href="#bs-main">Đến nội dung chính</a>
+  <header class="bs-top">
+    <a class="bs-brand" href="../#bia" aria-label="Warren Buffett, trang bìa">Warren Buffett</a>
+    <nav class="bs-top-actions" aria-label="Điều hướng chính">
+      <a href="../#index">Thư viện</a>
+      <button type="button" data-theme aria-label="Chuyển sang giao diện sáng"><span aria-hidden="true">◐ Sáng</span></button>
+    </nav>
+  </header>
+  <main id="bs-main" tabindex="-1">
+  <section class="bs-opening" aria-label="Bài toán phân bổ vốn">
+    <p class="bs-section-label">Bàn quyết định <span></span> Tình huống minh họa</p>
+    <h1>Có nên rót vốn vào<br class="bs-title-break"> trung tâm dữ liệu AI?</h1>
+  </section>
+  <section class="bs-workspace" aria-label="Luận cứ và hồ sơ" data-interactive hidden>
+    <div class="bs-toolbar">
+      <div class="bs-tabs" aria-label="Chế độ xem">
+        <button type="button" data-panel="graph" aria-pressed="true">Mạch luận cứ</button>
+        <button type="button" data-panel="list" aria-pressed="false">Nguồn &amp; giả định</button>
+      </div>
+      <div class="bs-perspective" aria-label="Phối cảnh" data-perspective>
+        <span data-render-status role="status" hidden></span>
+        <button type="button" data-projection="flat" aria-label="Đồ thị 2D" aria-pressed="true">2D</button>
+        <button type="button" data-projection="space" aria-label="Đồ thị 3D" aria-pressed="false" disabled>3D</button>
+      </div>
+    </div>
+    <div class="bs-body">
+      <div class="bs-left">
+        <div class="bs-diagram" data-graph aria-label="Đồ thị 7 nút">
+          <div class="bs-columns" aria-hidden="true"><span>Chứng cứ</span><span>Thẩm định</span><span>Phương án</span></div>
+          <div class="bs-field">
+            <div class="bs-viewport" data-viewport aria-hidden="true"></div>
+            <svg class="bs-scene" aria-hidden="true">
+              <g data-edges></g>
+            </svg>
+            <button class="bs-node" data-n="d93" type="button"><span>Thư 1993</span><small>Dexter khi mua</small></button>
+            <button class="bs-node" data-n="d07" type="button"><span>Thư 2007</span><small>Dexter nhìn lại</small></button>
+            <button class="bs-node" data-n="iea" type="button"><span>IEA 2025</span><small>Nhu cầu điện</small></button>
+            <button class="bs-node bs-question" data-n="moat" type="button"><span>Lợi thế bền?</span><small>Hợp đồng · giá điện</small></button>
+            <button class="bs-node bs-question" data-n="risk" type="button"><span>Chịu được lỗ?</span><small>Ngưỡng rủi ro</small></button>
+            <button class="bs-node bs-option" data-n="fund" type="button"><span>Rót vốn</span><small>Cam kết ngay</small></button>
+            <button class="bs-node bs-option" data-n="wait" type="button"><span>Hoãn cam kết</span><small>Thẩm định thêm</small></button>
+          </div>
+          <div class="bs-key" aria-label="Chú giải"><span><i></i> Luận cứ</span><span><i></i> Đánh giá lại</span></div>
+        </div>
+        <section class="bs-sources" data-list hidden aria-label="Nguồn và giả định">
+          <p>Chọn một nguồn để đọc bối cảnh và cách nó được áp dụng.</p>
+          <button type="button" data-source-node="d93"><small>Berkshire · 1993</small><span>Dexter Shoe khi được mua</span></button>
+          <button type="button" data-source-node="d07"><small>Berkshire · 2007</small><span>Nhìn lại khoản đầu tư Dexter</span></button>
+          <button type="button" data-source-node="iea"><small>IEA · 2025</small><span>Nhu cầu điện của trung tâm dữ liệu</span></button>
+          <button type="button" data-source-node="risk"><small>Kịch bản minh họa</small><span>Dòng tiền và giới hạn rủi ro</span></button>
+        </section>
+      </div>
+      <aside class="bs-inspector" aria-label="Chi tiết nút">
+        <div class="bs-inspector-title">Đang xem</div>
+        <div aria-live="polite">
+          <p class="bs-kind" data-kind></p>
+          <h2 data-title></h2>
+          <p class="bs-description" data-desc></p>
+          <dl><dt data-fact-label></dt><dd data-fact></dd></dl>
+          <div class="bs-source-links">
+            <a class="bs-link" data-translation hidden>Đọc bản dịch</a>
+            <a class="bs-link" data-source target="_blank" rel="noopener noreferrer" hidden>Đọc tài liệu gốc</a>
+          </div>
+        </div>
+        <div class="bs-related" data-related aria-label="Nút liên quan"></div>
+      </aside>
+    </div>
+  </section>
+  <section class="bs-result" aria-label="So sánh phương án" data-interactive hidden>
+    <div class="bs-result-row">
+      <div class="bs-recommendation"><p>Phương án theo giả định minh họa</p><strong data-choice aria-live="polite"></strong></div>
+      <button class="bs-action" type="button" aria-expanded="false" aria-controls="buffett-studio-scenario" data-scenario>Thử kịch bản <span aria-hidden="true">↘</span></button>
+    </div>
+    <div id="buffett-studio-scenario" class="bs-scenario" hidden>
+      <div>
+        <label for="buffett-studio-risk">Xác suất lỗ giả định <output data-percent for="buffett-studio-risk"></output></label>
+        <input id="buffett-studio-risk" type="range" min="0" max="100" value="30" step="1" aria-describedby="buffett-studio-assumptions">
+        <p id="buffett-studio-assumptions">Giá trị hiện tại ròng (NPV) giả định là +45 hoặc −35 triệu USD. Giới hạn xác suất lỗ 25%.</p>
+      </div>
+      <div class="bs-npv" aria-live="polite"><p>NPV kỳ vọng nếu rót vốn</p><strong data-npv></strong><p data-why></p></div>
+    </div>
+  </section>
+  <noscript><p class="bs-noscript">Bật JavaScript để dùng đồ thị và thử kịch bản. <a href="../#brk-1993-section-15">Đọc thư Berkshire 1993</a>.</p></noscript>
+  </main>
+</div>
+</body>
+</html>
