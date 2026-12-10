@@ -118,7 +118,7 @@
     const params = new URLSearchParams(values);
     if (!raw || raw === 'bia') return {screen:'cover', hash:'#bia'};
     if (raw === 'nguon') return {screen:'about', hash};
-    if (raw === 'tai-ve') return {screen:'library', hash};
+    if (raw === 'tai-ve') return {screen:'download', hash};
     const volumeRoute = editions.some(edition => edition.id === raw);
     if (raw === 'index' || raw === 'ban-scan' || volumeRoute) {
       const volume = params.get('t');
@@ -450,7 +450,7 @@
     const library=$('.vu-bar a[href="#index"]');
     const scan=$('.vu-bar a[href="#ban-scan"]');
     const download = $('.vu-bar a[href="#tai-ve"]');
-    [library, scan, download].filter(Boolean).forEach(link => link.removeAttribute('aria-current'));
+    [library, scan, download].forEach(link => link.removeAttribute('aria-current'));
     if (route.screen==='library' || route.screen==='reader') {
       (route.mode==='scan'?scan:library).setAttribute('aria-current','page');
     } else if (route.screen==='download') {
